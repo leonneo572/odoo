@@ -1,0 +1,57 @@
+<odoo>
+
+
+    <record id="view_quiz_from" model="ir.ui.view">
+        <field name="name">odoo.quiz</field>
+        <field name="model">odoo.quiz</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <sheet>
+                    <group>
+                        <group string="User input">
+                            <field name="user"/>
+                            <field name="name"/>
+                            <field name="question"/>
+                        </group>
+                        <group string="Result">
+                            <field name="answer" readonly="not question"/>
+                            <field name="correct_answer"/>
+                            <field name="is_correct" invisible="not question"/>
+                            <field name="message" invisible=" correct_answer =='null' and answer =='null'"/>
+                        </group>
+
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Quiz Lines">
+                            <field name="quiz_line_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+
+        </field>
+
+    </record>
+
+
+    <record id="action_quiz" model="ir.actions.act_window">
+        <field name="name">Quiz</field>
+        <field name="res_model">odoo.quiz</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <menuitem id="menu_quiz_root" name="Quiz"/>
+    <menuitem id="menu_quiz" name="Quiz" parent="menu_quiz_root" action="action_quiz"/>
+
+
+</odoo>
